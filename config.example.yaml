@@ -1,0 +1,21 @@
+detection_rules:
+  zyxel_creds:
+    name: "Zyxel Hard-coded Credential Abuse"
+    cve: "CVE-2020-29583"
+    log_patterns:
+      - "zyfsext"
+      - "password changed for user zyfsext"
+    severity: "CRITICAL"
+  manageengine_upload:
+    name: "ManageEngine Unauthenticated File Upload"
+    cve: "CVE-2020-10189"
+    log_patterns:
+      - "/AppManager/UploadServlet"
+      - "/servlet/AMUserResourcesServlet"
+    file_patterns:
+      - "**/*.jsp"
+      - "**/*.jar"
+    severity: "HIGH"
+scanner_settings:
+  recursive: true
+  max_log_size_mb: 500
